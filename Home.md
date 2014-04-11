@@ -11,19 +11,29 @@ The first thing you'll want to do is create a class that extends `Grapevine.Http
     {
         class RestServer : HttpResponder
         {
-            [Responder(Method = HttpMethod.GET, PathInfo = @"/foo/\d+")]
+            [Responder(Method = HttpMethod.GET, PathInfo = @"^/foo/\d+$")]
             public void HandleFoo(HttpListenerContext context)
             {
-                this.SendTextResponse(context, "FOO IS SUCCESS");
+                this.SendResponse(context, "FOO IS SUCCESS");
             }
         }
     }
 
-`HttpResponder` does not have any methods you are required to implement.  However, methods with the `Responder` attribute are expected to provide a response.  You can use the `SendTextResponse` helper method, illustrated above.
+`HttpResponder` does not have any methods you are required to implement.  However, methods with the `Responder` attribute are expected to provide a response.  You can use the `SendResponse` helper method, illustrated above.  For a little more control, use `SendTextResponse`.
 
-`Responder` has two properties: `Method` (enum `Grapevine.HttpMethod`) and `PathInfo` (a regular expression string to be matched).  Both have default values; `HttpMethod.GET` and `"/"`, respectively.
+	[Responder(Method = HttpMethod.GET, PathInfo = @"^/foo/\D+$")]
+	public void HandleAllPosts(HttpListenerContext context)
+	{
+	    context.Response.StatusDescription = "I'm a teapot";
+	    context.Response.ContentType = "text/plain";
+	    context.Response.StatusCode = 418;
+	
+	    this.SendTextResponse(context, "Make your own coffe, foo!");
+	}
 
-You can also apply multiple attributes to the same method, and it will respond to all scenarios.
+[`Responder`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/HttpResponder.cs) has two properties: `Method` (enum `Grapevine.HttpMethod`) and `PathInfo` (a regular expression string to be matched).  Both have default values; `HttpMethod.GET` and `"/"`, respectively.
+
+You can also apply multiple attributes to the same method, and it will respond to all matching scenarios, even if they use different HTTP methods!
 
             [Responder(Method = HttpMethod.GET, PathInfo = @"/foo/\d+")]
             [Responder(Method = HttpMethod.POST, PathInfo = @"/bar/\d+")]
@@ -41,7 +51,7 @@ The easiest way to start up a server is by using the zero argument constructor. 
 - port : 1234 (must be a STRING!)
 - threads : 5
 
-You can change any of these values via the public properties before calling server.Start(), but attempting to change them while the server is running will result in a `InvalidStateException` being thrown.
+You can change any of these values via the public properties before calling `server.Start()`, but attempting to change them while the server is running will result in a `InvalidStateException` being thrown.
 
     var server = new RestServer();
     server.Host = "127.0.0.1";
@@ -65,6 +75,9 @@ You can change the webroot folder at any time - even while the server is running
 
 From that point on, all requests for files will be served out of the new folder.  If he folder doesn't exist, the server will attempt to create it **before** changing the value of webroot.
 
+##404 Not Found##
+If there is no `Responder` or static file that matches the request, a 404 error is automatically returned.
+
 ##Serving Known/Unknown Files##
 When serving up files, Grapevine will try to determine what type of file it is - both to read the file using the right kind of readers and so it can set the appropriate Content-type header.
 
@@ -85,7 +98,7 @@ Any class that extends `HttpResponder` has the ability to cause the server to sh
     public void RemoteShutDown(HttpListenerContext context)
     {
         this.SendTextResponse(context, "Shutting down, Mr. Bond...");
-        this._listening = false;
+        this._listening = false; // This shuts things down nicely
     }
 
 ##Contact Me##
