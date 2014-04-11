@@ -1,1 +1,0 @@
-Grapevine Cookbook coming soon!
