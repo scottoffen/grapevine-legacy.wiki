@@ -22,7 +22,7 @@ The first thing you'll want to do is create a class that extends `Grapevine.Http
 `HttpResponder` does not have any methods you are required to implement.  However, methods with the `Responder` attribute are expected to provide a response.  You can use the `SendResponse` helper method, illustrated above.  For a little more control, use `SendTextResponse`.
 
 	[Responder(Method = HttpMethod.GET, PathInfo = @"^/foo/\D+$")]
-	public void HandleAllPosts(HttpListenerContext context)
+	public void HandleMoeFoo(HttpListenerContext context)
 	{
 	    context.Response.StatusDescription = "I'm a teapot";
 	    context.Response.ContentType = "text/plain";
@@ -100,6 +100,9 @@ Any class that extends `HttpResponder` has the ability to cause the server to sh
         this.SendTextResponse(context, "Shutting down, Mr. Bond...");
         this._listening = false; // This shuts things down nicely
     }
+
+##Parsing JSON##
+If you're interested in passing around JSON data and don't know where to turn, I'd recommend using [Json.NET](http://james.newtonking.com/json).
 
 ##Contact Me##
 I'd love to hear from anyone using Grapevine, if for no other reason than to know someone else is finding this package useful.  [Email me](mailto:github@scottoffen.com), or, if you are having problems, [open an issue](https://github.com/scottoffen/Grapevine/issues).
