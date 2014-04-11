@@ -1,4 +1,5 @@
-Welcome to the Grapevine Cookbook!
+#Welcome to the Grapevine Cookbook!#
+Create a new [VisualStudio](http://msdn.microsoft.com/en-us/vstudio) project, reference `Grapevine` and `System.Net` (for the `HttpListener` stuff), and explore Grapevine!
 
 ##Extending HttpResponder##
 The first thing you'll want to do is create a class that extends `Grapevine.HttpResponder`.  In the examples throughout this cookbook (and in the [SampleServer](https://github.com/scottoffen/Grapevine/tree/master/SampleServer) project), we'll use a class called `RestServer`.
