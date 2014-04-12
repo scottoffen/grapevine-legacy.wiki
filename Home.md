@@ -1,17 +1,17 @@
 #Welcome to the Grapevine Cookbook!#
 Create a new [VisualStudio](http://msdn.microsoft.com/en-us/vstudio) project, reference `Grapevine` and `System.Net` (for the `HttpListener` stuff), and start exploring Grapevine!
 
-##Extending HttpResponder##
-The first thing you'll want to do is create a class that extends [`HttpResponder`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/HttpResponder.cs).  In the examples throughout this cookbook (and in the [SampleServer](https://github.com/scottoffen/Grapevine/tree/master/SampleServer) project), we use a class called [`RestServer`](https://github.com/scottoffen/Grapevine/blob/master/SampleServer/RestServer.cs).
+##Extending HttpHandler##
+The first thing you'll want to do is create a class that extends [`HttpHandler`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/HttpHandler.cs).  In the examples throughout this cookbook (and in the [SampleServer](https://github.com/scottoffen/Grapevine/tree/master/SampleServer) project), we use a class called [`RestServer`](https://github.com/scottoffen/Grapevine/blob/master/SampleServer/RestServer.cs).
 
     using System.Net;
     using Grapevine;
 
     namespace SampleServer
     {
-        class RestServer : HttpResponder
+        class RestServer : HttpHandler
         {
-            [Responder(Method = HttpMethod.GET, PathInfo = @"^/foo/\d+$")]
+            [Handler(Method = HttpMethod.GET, PathInfo = @"^/foo/\d+$")]
             public void HandleFoo(HttpListenerContext context)
             {
                 this.SendResponse(context, "Foo is a success!");
@@ -19,9 +19,9 @@ The first thing you'll want to do is create a class that extends [`HttpResponder
         }
     }
 
-[`HttpResponder`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/HttpResponder.cs) does not have any methods you are required to implement.  However, methods with the `Responder` attribute are expected to provide a response.  You can use the `SendResponse` helper method, illustrated above.  For a little more control, use `SendTextResponse`.
+[`HttpHandler`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/HttpHandler.cs) does not have any methods you are required to implement.  However, methods with the `Handler` attribute are expected to provide a response.  You can use the `SendResponse` helper method, illustrated above.  For a little more control, use `SendTextResponse`.
 
-	[Responder(Method = HttpMethod.GET, PathInfo = @"^/foo/\D+$")]
+	[Handler(Method = HttpMethod.GET, PathInfo = @"^/foo/\D+$")]
 	public void HandleMoeFoo(HttpListenerContext context)
 	{
 	    context.Response.StatusDescription = "I'm a teapot";
@@ -31,12 +31,12 @@ The first thing you'll want to do is create a class that extends [`HttpResponder
 	    this.SendTextResponse(context, "Make your own coffee, foo!");
 	}
 
-[`Responder`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/HttpResponder.cs) has two properties: `Method` (enum `Grapevine.HttpMethod`) and `PathInfo` (a regular expression string to be matched).  Both have default values; `HttpMethod.GET` and `"/"`, respectively.
+[`Handler`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/HttpHandler.cs) has two properties: `Method` (enum `Grapevine.HttpMethod`) and `PathInfo` (a regular expression string to be matched).  Both have default values; `HttpMethod.GET` and `"/"`, respectively.
 
 You can also apply multiple attributes to the same method, and it will respond to all matching scenarios, even if they use different HTTP methods!
 
-            [Responder(Method = HttpMethod.GET, PathInfo = @"/foo/\d+")]
-            [Responder(Method = HttpMethod.POST, PathInfo = @"/bar/\d+")]
+            [Handler(Method = HttpMethod.GET, PathInfo = @"/foo/\d+")]
+            [Handler(Method = HttpMethod.POST, PathInfo = @"/bar/\d+")]
             public void HandleFoo(HttpListenerContext context)
             {
                 ...        
@@ -76,7 +76,7 @@ You can change the webroot folder at any time - even while the server is running
 From that point on, all requests for files will be served out of the new folder.  If he folder doesn't exist, the server will attempt to create it **before** changing the value of webroot.
 
 ##404 Not Found##
-If there is no `Responder` or static file that matches the request, a 404 error is automatically returned.
+If there is no `Handler` or static file that matches the request, a 404 error is automatically returned.
 
 ##Serving Known/Unknown Files##
 When serving up files, Grapevine will try to determine what type of file it is - both to read the file using the right kind of readers and so it can set the appropriate Content-type header.
@@ -92,9 +92,9 @@ To do this, Grapevine utilizes the [content-type.json](https://github.com/scotto
 Any file extensions not found on this list will be treated as plain text (text/plain).
 
 ##Remote Server Shutdown##
-Any class that extends `HttpResponder` has the ability to cause the server to shutdown.  I prefer to use the `DELETE` method and the `/shutdown` PathInfo for this, but you there is no requirement to do so.
+Any class that extends `HttpHandler` has the ability to cause the server to shutdown.  I prefer to use the `DELETE` method and the `/shutdown` PathInfo for this, but you there is no requirement to do so.
 
-    [Responder(Method = HttpMethod.DELETE, PathInfo = @"^/shutdown$")]
+    [Handler(Method = HttpMethod.DELETE, PathInfo = @"^/shutdown$")]
     public void RemoteShutDown(HttpListenerContext context)
     {
         this.SendTextResponse(context, "Shutting down, Mr. Bond...");
