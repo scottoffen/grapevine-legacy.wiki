@@ -1,8 +1,8 @@
 #Welcome to the Grapevine Cookbook!#
-Create a new [VisualStudio](http://msdn.microsoft.com/en-us/vstudio) project, reference `Grapevine` and `System.Net` (for the `HttpListener` stuff), and explore Grapevine!
+Create a new [VisualStudio](http://msdn.microsoft.com/en-us/vstudio) project, reference `Grapevine` and `System.Net` (for the `HttpListener` stuff), and start exploring Grapevine!
 
 ##Extending HttpResponder##
-The first thing you'll want to do is create a class that extends `Grapevine.HttpResponder`.  In the examples throughout this cookbook (and in the [SampleServer](https://github.com/scottoffen/Grapevine/tree/master/SampleServer) project), we'll use a class called `RestServer`.
+The first thing you'll want to do is create a class that extends [`HttpResponder`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/HttpResponder.cs).  In the examples throughout this cookbook (and in the [SampleServer](https://github.com/scottoffen/Grapevine/tree/master/SampleServer) project), we use a class called [`RestServer`](https://github.com/scottoffen/Grapevine/blob/master/SampleServer/RestServer.cs).
 
     using System.Net;
     using Grapevine;
@@ -19,7 +19,7 @@ The first thing you'll want to do is create a class that extends `Grapevine.Http
         }
     }
 
-`HttpResponder` does not have any methods you are required to implement.  However, methods with the `Responder` attribute are expected to provide a response.  You can use the `SendResponse` helper method, illustrated above.  For a little more control, use `SendTextResponse`.
+[`HttpResponder`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/HttpResponder.cs) does not have any methods you are required to implement.  However, methods with the `Responder` attribute are expected to provide a response.  You can use the `SendResponse` helper method, illustrated above.  For a little more control, use `SendTextResponse`.
 
 	[Responder(Method = HttpMethod.GET, PathInfo = @"^/foo/\D+$")]
 	public void HandleMoeFoo(HttpListenerContext context)
@@ -28,7 +28,7 @@ The first thing you'll want to do is create a class that extends `Grapevine.Http
 	    context.Response.ContentType = "text/plain";
 	    context.Response.StatusCode = 418;
 	
-	    this.SendTextResponse(context, "Make your own coffe, foo!");
+	    this.SendTextResponse(context, "Make your own coffee, foo!");
 	}
 
 [`Responder`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/HttpResponder.cs) has two properties: `Method` (enum `Grapevine.HttpMethod`) and `PathInfo` (a regular expression string to be matched).  Both have default values; `HttpMethod.GET` and `"/"`, respectively.
