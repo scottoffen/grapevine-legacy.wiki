@@ -14,7 +14,7 @@ The first thing you'll want to do is create a class that extends [`HttpResponder
             [Responder(Method = HttpMethod.GET, PathInfo = @"^/foo/\d+$")]
             public void HandleFoo(HttpListenerContext context)
             {
-                this.SendResponse(context, "FOO IS SUCCESS");
+                this.SendResponse(context, "Foo is a success!");
             }
         }
     }
