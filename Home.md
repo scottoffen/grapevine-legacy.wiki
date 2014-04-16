@@ -22,6 +22,10 @@ The first thing you'll want to do is create a class that extends [`HttpHandler`]
             [Handler(Method = HttpMethod.GET, PathInfo = @"^/foo/\d+$")]
             public void HandleFoo(HttpListenerContext context)
             {
+                // Using SendResponse automatically sets these values:
+                // context.Response.StatusDescription = "Success";
+                // context.Response.ContentType = "text/plain";
+                // context.Response.StatusCode = 200;
                 this.SendResponse(context, "Foo is a success!");
             }
         }
