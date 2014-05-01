@@ -1,5 +1,3 @@
-Grapevine.RestServer
-============
 Once you've added Grapevine to your project, creating a REST server is as easy as creating a class that extends `RestServer` and adding methods to it for your routes.
 
 ##Extending RestServer##
