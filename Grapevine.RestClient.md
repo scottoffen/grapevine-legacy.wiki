@@ -1,17 +1,19 @@
 Once you've added `Grapevine` to your project, you can easily interact with RESTful APIs using an instance of the `RestClient` class.
 
 ##Constructor##
-A RestClient takes only one parameter: The base url.  All requests sent will use as the base of their resource path.
+A `RestClient` takes only one parameter: the base url.  All requests sent will use this as the base of their resource path.
 
 	var client = new RestClient("localhost:1234");
 
 ##Methods##
 
 ###Execute (RestRequest request) : *RestResponse*###
-Use the `Execute` method to send a `RestRequest` to the client and get a `RestResponse`.
+Use the `Execute` method to send a [`Grapevine.RestRequest`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestRequest.cs) to the client and get a [`Grapevine.RestResponse`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestResponse.cs).
 
-	RestRequest request = new RestRequest("/service/path");
-	RestResponse response = client.Execute(request);
+	var client = new RestClient("localhost:1234");
+	
+	// sends a GET request to http://localhost:1234/resource/path
+	RestResponse response = client.Execute(new RestRequest("/resource/path"));
 
 ##Properties##
 
@@ -19,10 +21,10 @@ Use the `Execute` method to send a `RestRequest` to the client and get a `RestRe
 
 Get the base url value passed to the constructor.
 
-###Cookies : *CookieContainer*###
+###Cookies : *[CookieContainer](http://msdn.microsoft.com/en-us/library/system.net.cookiecontainer(v=vs.110).aspx)*###
 
-Get and/or otherwise interact with the CookieContainer for this client.  All cookies are sent with each request, and the container us updated with cookies from the response.
+Get and/or otherwise interact with the `CookieContainer` for this client.  All cookies are sent with each request, and the container us updated with cookies from the response.
 
-###Credentials : *NetworkCredentials*##
+###Credentials : *[NetworkCredential](http://msdn.microsoft.com/en-us/library/system.net.networkcredential.aspx)*##
 
 Get or set the credentials to be used when interacting with this client.  If no credentials are provided, non are sent.
