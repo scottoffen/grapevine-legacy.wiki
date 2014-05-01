@@ -1,3 +1,5 @@
+Grapevine.RestServer
+============
 Once you've added Grapevine to your project, creating a REST server is as easy as creating a class that extends `RestServer` and adding methods to it for your routes.
 
 ##Extending RestServer##
@@ -216,4 +218,5 @@ You can change what folder is used as the web root directory at any time, even a
 
 	server.Start();
 
-	server.WebRoot = @"c:\path\to\web\root"; // No exception!  You can totally do this anytime!
+	// No exception!  You can totally do this anytime!
+	server.WebRoot = @"c:\path\to\web\root";
