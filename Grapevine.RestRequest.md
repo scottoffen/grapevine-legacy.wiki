@@ -3,11 +3,11 @@
 ##Constructor##
 There are multiple constructors that take the following three parameters in any combination, including no parameters at all.
 
-    RestRequest request = new RestRequest(HttpMethod.GET, "/resource/{id}", ContentType.TXT);
+	var r = new RestRequest(HttpMethod.GET, "/resource/{id}", ContentType.TXT);
 	
 	// could also be written
-    
-	RestRequest request = new RestRequest("/resource/{id}", HttpMethod.GET, ContentType.TXT);
+	
+	var r = new RestRequest("/resource/{id}", HttpMethod.GET, ContentType.TXT);
 
 - [HttpMethod](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/HttpMethod.cs) method : The [HTTP request method](http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods) to be used for the request. Defaults to `HttpMethod.GET`.
 
@@ -21,9 +21,9 @@ There are multiple constructors that take the following three parameters in any 
 
 A name/value pairs should be added for every token in the resource string, where the name is the same as the string inside the curly braces.
 
-	var request = new RestRequest("/{department}/person/{id}");
-	request.AddParameter("department", "finance");
-	request.AddParameter("id", "8952-8653345");
+	var r = new RestRequest("/{department}/person/{id}");
+	r.AddParameter("department", "finance");
+	r.AddParameter("id", "8952-8653345");
 
 When the `Reset` method is called, all parameters are cleared. 
 
@@ -31,11 +31,11 @@ When the `Reset` method is called, all parameters are cleared.
 
 These name/value pairs will be joined into a query string when the QueryString property is requested.
 
-	var request = new RestRequest("/person/search");
-	request.AddQuery("gender", "male");
-	request.AddQuery("age", "93");
+	var r = new RestRequest("/person/search");
+	r.AddQuery("gender", "male");
+	r.AddQuery("age", "93");
 
-	var qstr = request.QueryString;
+	var qstr = r.QueryString;
 	// returns "gender=male&age=93"
 
 - You **do not** need to URI encode the names or the values.  Returns null if there are no key/value pairs.
@@ -46,7 +46,7 @@ These name/value pairs will be joined into a query string when the QueryString p
 
 The `Reset` method clears the Payload value and clears all provided parameters and query string key-value pairs.  This method is called by default whenever a request is executed, regardless of the response returned.
 
-	request.Reset();
+	r.Reset();
 
 ##Properties##
 
@@ -76,12 +76,11 @@ Gets or sets the data payload to be sent with this request.
 
 Returns the concatenated, URI encoded name/value pairs added via the `AddQuery` method.
 
+	var r = new RestRequest("/person/search");
+	r.AddQuery("gender", "male");
+	r.AddQuery("age", "93");
 
-	var request = new RestRequest("/person/search");
-	request.AddQuery("gender", "male");
-	request.AddQuery("age", "93");
-
-	var qstr = request.QueryString;
+	var qstr = r.QueryString;
 	// returns "gender=male&age=93"
 
 Returns null if there are no name/value pairs.
