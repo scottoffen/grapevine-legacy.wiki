@@ -1,0 +1,91 @@
+[`Grapevine.RestRequest`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestRequest.cs) is used to interact with a [`Grapevine.RestClient`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestClient.cs).  It defines the pattern for the resourse, the request method and the request payload content type.
+
+##Constructor##
+There are multiple constructors that take the following three parameters in any combination, including no parameters at all.
+
+    RestRequest request = new RestRequest(HttpMethod.GET, "/resource/{id}", ContentType.TXT);
+	
+	// could also be written
+    
+	RestRequest request = new RestRequest("/resource/{id}", HttpMethod.GET, ContentType.TXT);
+
+- [HttpMethod](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/HttpMethod.cs) method : The [HTTP request method](http://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods) to be used for the request. Defaults to `HttpMethod.GET`.
+
+- [ContentType](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/ContentType.cs) type : The [content type](http://en.wikipedia.org/wiki/MIME_type) of the data being sent. Defaults to `ContentType.DEFAULT`.
+
+- String resource : An optionally-tokenized string that represents the path info to the desired resource.  Before tokenized requests can be sent, values must be provided for each token. Defaults to an empty string.
+
+##Methods##
+
+###AddParameter (string name, string value)###
+
+A name/value pairs should be added for every token in the resource string, where the name is the same as the string inside the curly braces.
+
+	var request = new RestRequest("/{department}/person/{id}");
+	request.AddParameter("department", "finance");
+	request.AddParameter("id", "8952-8653345");
+
+When the `Reset` method is called, all parameters are cleared. 
+
+###AddQuery (string name, string value)###
+
+These name/value pairs will be joined into a query string when the QueryString property is requested.
+
+	var request = new RestRequest("/person/search");
+	request.AddQuery("gender", "male");
+	request.AddQuery("age", "93");
+
+	var qstr = request.QueryString;
+	// returns "gender=male&age=93"
+
+- You **do not** need to URI encode the names or the values.  Returns null if there are no key/value pairs.
+
+- When the `Reset` method is called, all query string values are cleared. 
+
+###Reset ()###
+
+The `Reset` method clears the Payload value and clears all provided parameters and query string key-value pairs.  This method is called by default whenever a request is executed, regardless of the response returned.
+
+	request.Reset();
+
+##Properties##
+
+###ContentType : *[ContentType](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/ContentType.cs)*###
+
+Gets or sets the `ContentType` to be used for this request.
+
+###Encoding : *[Encoding](http://msdn.microsoft.com/en-us/library/system.text.encoding.aspx)*###
+
+Gets or sets the `Encoding` to be used for this request.
+
+###Method : *[HttpMethod](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/HttpMethod.cs)*###
+
+Gets or sets the `HttpMethod` to be used for this request.
+
+###PathInfo : *String*###
+
+Returns the `Resource` string with all tokens replaced by their respective values from the `AddParameters` method.
+
+Throws a [`ServerStateException`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/ServerStateException.cs) if there is not a value for every token in `Resource`.
+
+###Payload : *String*###
+
+Gets or sets the data payload to be sent with this request.
+
+###QueryString : *String*###
+
+Returns the concatenated, URI encoded name/value pairs added via the `AddQuery` method.
+
+
+	var request = new RestRequest("/person/search");
+	request.AddQuery("gender", "male");
+	request.AddQuery("age", "93");
+
+	var qstr = request.QueryString;
+	// returns "gender=male&age=93"
+
+Returns null if there are no name/value pairs.
+
+###Resource : *String*###
+
+Gets or sets the optionally-tokenized string that represents the path info to the desired resource.  When the value is changed, all parameters are cleared (but not the query string).
