@@ -1,6 +1,33 @@
 Once you've added `Grapevine` to your project, creating a REST server is as easy as creating a class that extends [`RestServer`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestServer.cs) and adding methods to it for your routes.
 
-##Extending RestServer##
+##Constructors##
+
+
+##Methods##
+
+Start
+
+Stop
+
+Dispose
+
+##Properties##
+
+BaseUrl
+
+IsListening
+
+Host
+
+MaxThreads
+
+Port
+
+WebRoot
+
+##Examples##
+
+###Extending RestServer###
 
 `RestServer` is an abstract class, and therefore must be extended in order to be used. The example below creates a class called `ExampleServer` that extends `RestServer`.
 
@@ -67,7 +94,7 @@ By default, this server is listening for traffic on `http://localhost:1234`, and
 
 For ease of use, there are multiple different constructors you can use to override only some of the values at start up.  There is one other value you pass to the constructor - the location of the web root directory - but we will cover that later.
 
-##Creating Routes##
+###Creating Routes###
 
 Going back to our ExampleServer class, let's add a few routes so that we can respond to specific requests. We do that by adding the [`RestRoute`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestRoute.cs) attribute to the method.
 
@@ -159,7 +186,7 @@ You can also [override methods](http://msdn.microsoft.com/en-us/library/ebca9ah3
     	}
 	}
 
-##Responding To Routed Requests##
+###Responding To Routed Requests###
 
 `RestServer` provides several helper methods to respond to requests. They are completely optional, and you do not have to use them. Prior to calling these methods, you can modify the [`HttpListenerContext.Response`](http://msdn.microsoft.com/en-us/library/vstudio/system.net.httplistenercontext.response) object, setting whatever values you like.  They will not be overridden except where noted.
 
@@ -194,11 +221,11 @@ You can respond with a file using the `SendFileResponse` method and the path to 
 
 	this.SendFileResponse(context, "path/to/file.png");
 
-##JSON Helpers##
+###JSON Helpers###
 
 For examples on how to parse out the [JSON](http://www.json.org/) data from a request or to return a JSON string, see the [examples on this gist](https://gist.github.com/scottoffen/6a58e32635a97c9088e0) that are using [Json.NET](http://james.newtonking.com/json).
 
-##Serving Static Files##
+###Serving Static Files###
 If a matching route is not found for a GET request, RestServer will try to find a file in the `[execution-folder]/webroot` directory using the path info.
 
 For example, if you request `http://localhost:1234/images/popeye.png`, it will try to return the file `[execution-folder]/webroot/images/popeye.png`.
