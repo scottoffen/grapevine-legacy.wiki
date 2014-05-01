@@ -1,8 +1,8 @@
-Once you've added Grapevine to your project, creating a REST server is as easy as creating a class that extends `RestServer` and adding methods to it for your routes.
+Once you've added `Grapevine` to your project, creating a REST server is as easy as creating a class that extends [`RestServer`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestServer.cs) and adding methods to it for your routes.
 
 ##Extending RestServer##
 
-The example below creates a class called `ExampleServer` that extends [`RestServer`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestServer.cs).
+`RestServer` is an abstract class, and therefore must be extended in order to be used. The example below creates a class called `ExampleServer` that extends `RestServer`.
 
 	using System.Net;
 	using Grapevine;
