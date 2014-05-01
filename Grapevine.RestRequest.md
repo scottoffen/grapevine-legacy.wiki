@@ -58,6 +58,14 @@ Gets or sets the `ContentType` to be used for this request.
 
 Gets or sets the `Encoding` to be used for this request.
 
+###Headers : *[WebHeaderCollection](http://msdn.microsoft.com/en-us/library/system.net.webheadercollection.aspx)*###
+
+Get and/or otherwise interact with the `WebHeaderCollection` for this client.
+
+All headers are sent with each request.
+
+Headers are **not** cleared when `Reset` is called.
+
 ###Method : *[HttpMethod](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/HttpMethod.cs)*###
 
 Gets or sets the `HttpMethod` to be used for this request.
