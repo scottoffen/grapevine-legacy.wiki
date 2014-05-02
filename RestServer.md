@@ -15,7 +15,7 @@ There are a number of constructors to choose from, including a no-parameter cons
 
 Starts the [`HttpListener`](http://msdn.microsoft.com/en-us/library/vstudio/system.net.httplistener) listening and spins up worker threads to handle incoming requests.
 
-The server will continue to run until either Stop() is called or another thread sets `IsListening` to false (i.e., in a [`RestRoute`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestRoute.cs)).
+The server will continue to run until either the `Stop` method is called or another thread sets `IsListening` to false (i.e., in a [`RestRoute`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestRoute.cs)).
 
 ###Stop###
 
@@ -23,7 +23,7 @@ Stops the [`HttpListener`](http://msdn.microsoft.com/en-us/library/vstudio/syste
 
 ###Dispose###
 
-`RestServer` implements the [`IDisposable`](http://msdn.microsoft.com/en-us/library/system.idisposable.aspx) interface.  Calls to `Dispose()` do the same as calls to `Stop()`.
+`RestServer` implements the [`IDisposable`](http://msdn.microsoft.com/en-us/library/system.idisposable.aspx) interface.  Calls to `Dispose` do the same as calls to `Stop`.
 
 ##Properties##
 
