@@ -4,7 +4,7 @@ In addition to the documentation specific to each of the major classes involved,
 
 [Getting Started : RestServer](https://github.com/scottoffen/Grapevine/wiki/Getting-Started-:-RestServer)
 
-[Getting Started : RestClient]()
+[Getting Started : RestClient](https://github.com/scottoffen/Grapevine/wiki/Getting-Started-:-RestClient)
 
 [Getting Started : Syntactic Sugar]()
 
