@@ -1,4 +1,4 @@
-Just getting started with Grapevine? It's _grape_ to have you! Okay, that was a crappy pun, my bad.  Welcome to the wine tasting! Nope, that wasn't any better, I'm just gonna try and pretend I didn't bother.
+Just getting started with Grapevine? Well, _it's grape_ to have you_! Okay, that was a crappy pun, my bad.  Welcome _to the wine tasting_! Nope, that wasn't any better. Ya' know, I'm just gonna try and pretend I didn't even bother to begin with.
 
 In addition to the documentation specific to each of the major classes involved, here are some detailed getting started guides for different aspects of Grapevine.
 
