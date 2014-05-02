@@ -1,1 +1,1 @@
-Please bear with us as we are currently rewriting the wiki for updates made in 2.0!
+Updated documentation for version 2.7.  Get information on a specific class, or check out Getting Started for a quick - yet thorough - overview.
