@@ -41,4 +41,6 @@ Takes as it's first parameter a [regular expression string pattern](http://msdn.
 
 ##These Go To Eleven##
 
-If you'd like to use these extension methods without using `Grapevine`, feel free to consult [this handy gist](https://gist.github.com/scottoffen/9c62a39a2b1787af17e6).
+If I ever start my own rock band someday, I call dibs on using the name "Syntactic Sugar".
+
+Also, if you'd like to use these extension methods without using `Grapevine`, feel free to consult [this handy gist](https://gist.github.com/scottoffen/9c62a39a2b1787af17e6).
