@@ -1,1 +1,1 @@
-Updated documentation for version 2.7.  Get information on a specific class, or check out Getting Started for a quick - yet thorough - overview.
+Updated documentation for version 2.7.  Get information on a specific class, or check out the Getting Started Guide for a quick - yet thorough - overview.
