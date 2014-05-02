@@ -1,5 +1,7 @@
 `RestServer` is an abstract class, and therefore must be extended in order to be used. The example below creates a class called `ExampleServer` that extends `RestServer`.
 
+##Extend RestServer##
+
 	using System.Net;
 	using Grapevine;
 
