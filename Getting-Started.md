@@ -6,6 +6,6 @@ In addition to the documentation specific to each of the major classes involved,
 
 [Getting Started : RestClient](https://github.com/scottoffen/Grapevine/wiki/Getting-Started-:-RestClient)
 
-[Getting Started : Syntactic Sugar]()
+[Getting Started : Syntactic Sugar](https://github.com/scottoffen/Grapevine/wiki/Getting-Started-:-Syntactic-Sugar)
 
 Knock your self out.  Or tell knock, knock jokes.  It's not like I'm going to know the difference.
