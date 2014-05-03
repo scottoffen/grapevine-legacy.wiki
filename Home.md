@@ -2,12 +2,12 @@ Just getting started with Grapevine? Well, _it's grape to have you_! Okay, that 
 
 In addition to the documentation specific to each of the major classes involved, here are some detailed getting started guides for different aspects of Grapevine.
 
-[Getting Started : RestServer](https://github.com/scottoffen/Grapevine/wiki/Getting-Started-with-RestServer)
+[Getting Started with RestServer](https://github.com/scottoffen/Grapevine/wiki/Getting-Started-with-RestServer)
 
 [Getting Started with RestClient](https://github.com/scottoffen/Grapevine/wiki/Getting-Started-with-RestClient)
 
-[Getting Started : Syntactic Sugar](https://github.com/scottoffen/Grapevine/wiki/Getting-Started-with-Syntactic-Sugar)
+[Getting Started with Syntactic Sugar](https://github.com/scottoffen/Grapevine/wiki/Getting-Started-with-Syntactic-Sugar)
 
-[Getting Started : Use JSON](https://github.com/scottoffen/Grapevine/wiki/Getting-Started-:-Use-JSON)
+[Getting Started Using JSON](https://github.com/scottoffen/Grapevine/wiki/Getting-Started-Using-JSON)
 
 Knock your self out.  Or tell knock, knock jokes.  It's not like I'm going to know the difference.
