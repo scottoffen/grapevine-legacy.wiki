@@ -1,4 +1,4 @@
-`RestServer` is an abstract class, and therefore must be extended in order to be used. The example below creates a class called `ExampleServer` that extends `RestServer`.
+`RestServer` is an abstract class, and therefore must be extended in order to be used. The example below creates a class called `ExampleServer` that extends `RestServer`. We'll also cover the use of the `RestRoute` method attributes to routed traffic through your server.
 
 ##Extending RestServer##
 
