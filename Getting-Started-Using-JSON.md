@@ -101,3 +101,11 @@ From that point all, create all your `RestServer` implementations by extending `
 
 
 ***
+
+###Why didn't you do this in the first place?###
+
+A reasonable question, and one I expect I will be asked at some point in time, so I might as well answer it now.
+
+Earlier versions of Grapevine *could* do this, but it required an additional dependency on Json.NET.  As I figured not everyone would want to use JSON to transport data, it seemed unnecessary to require everyone to download it.
+
+So, ultimately, I didn't do it in the first place so as to allow you the [freedom](http://www.youtube.com/watch?v=lLCEUpIg8rE) you deserve!
