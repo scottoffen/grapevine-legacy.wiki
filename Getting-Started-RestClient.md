@@ -11,7 +11,7 @@ However, if all of your resources are accessed from a common path entry point, t
 
 	var client = new RestClient("http://localhost:1234/services");
 
-From there, if you need to provide the client with any credentials to access the client, you can do that by using the `Credentials` property.
+From there, if you need to provide any access credentials to the client, you can do that by using the `Credentials` property.
 
 	client.Credentials = new NetworkCredential("username", "password");
 
