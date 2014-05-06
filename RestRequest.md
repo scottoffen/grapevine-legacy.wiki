@@ -1,4 +1,4 @@
-[`Grapevine.RestRequest`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestRequest.cs) is used to interact with a [`Grapevine.RestClient`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestClient.cs).  It defines the pattern for the resourse, the request method and the request payload content type.
+[`RestRequest`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestRequest.cs) is used to interact with a [`RestClient`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestClient.cs).  It defines the pattern for the resourse, the request method and the request payload content type.
 
 ##Constructor##
 There are multiple constructors that take the following three parameters in any combination, including no parameters at all.
