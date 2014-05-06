@@ -19,7 +19,7 @@ There are multiple constructors that take the following three parameters in any 
 
 ###AddParameter (string name, string value)###
 
-A name/value pairs should be added for every token in the resource string, where the name is the same as the string inside the curly braces.
+A name/value pair should be added for every token in the resource string, where the name is the same as the string inside the curly braces.
 
 	var r = new RestRequest("/{department}/person/{id}");
 	r.AddParameter("department", "finance");
