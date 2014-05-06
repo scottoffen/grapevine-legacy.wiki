@@ -2,11 +2,11 @@ The classes `RestClient`, `RestRequest` and `RestResponse` work together in such
 
 ##RestClient##
 
-`RestClient` is a class that represents the server that is hosting the resources you want to work with it.  Usually, this would just be a protocol, host and optional port.
+`RestClient` is a class that represents the server that is hosting the resources you want to work with.  Usually, this would just be a protocol, host and optional port.
 
 	var client = new RestClient("http://localhost:1234");
 
-However, if all of your resources are accessed from a common path entry point, the it would make sense to add that to the base url you pass to the constructor as well.
+However, if all of your resources are accessed from a common path entry point, then it would make sense to add that to the base url you pass to the constructor as well.
 
 
 	var client = new RestClient("http://localhost:1234/services");
