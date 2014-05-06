@@ -26,7 +26,9 @@ And now you have a working client!  From here, all you do is call the `Execute` 
 
 A [`RestRequest`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestRequest.cs) represents a resource you want to interact with and a method of interacting with it.  The resource itself is agnostic with respect to the client it is executed on, as you will pass the request to a client for execution.
 
-I really, really hate having to worry about the order in which I pass parameters, especially to a constructor, so I included many, many constructor overloads.  Seriously, a whole big bunch of them.  I won't enumerate them here, but here is a very basic one.  (You could also pass no parameters.)
+I really, really hate having to worry about the order in which I pass parameters, especially to a constructor, so I included many, many constructor overloads.  Seriously, a whole big bunch of them.
+
+I won't enumerate them in this guide, but here is a very basic one.  (You could also pass no parameters.)
 
 	var request = new RestRequest("/user/{id}");
 
