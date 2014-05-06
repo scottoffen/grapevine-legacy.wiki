@@ -33,7 +33,7 @@ Takes as it's first parameter a [regular expression string pattern](http://msdn.
 
 Takes as it's first parameter a [regular expression string pattern](http://msdn.microsoft.com/en-us/library/az24scfc(v=vs.110).aspx), and returns the entire `GroupCollection` for the match.  An optional second parameter indicates whether or not you want the match to ignore case, with true being the default value.
 
-	var all = "/foo/8675309".GrabAll(@"^/(\D+)/(\d+)$")
+	var all = "/foo/8675309".GrabAll(@"^/(\D+)/(\d+)$");
     Console.WriteLine(all[2]);
     Console.WriteLine(all[1]);
     > 8675309
