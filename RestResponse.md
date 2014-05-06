@@ -10,6 +10,7 @@
 
 ##Properties##
 
+All public properties are read only.
 
 ###Content : *String*###
 
