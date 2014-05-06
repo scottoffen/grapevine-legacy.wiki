@@ -32,14 +32,25 @@ I won't enumerate them in this guide, but here is a very basic one.  (You could 
 
 	var request = new RestRequest("/user/{id}");
 
-Notice that I can put placeholders into the resource by containing them inside curly braces, so it can be used over and over again!  **BUT**, you will need to provide values for the placeholder before it can be executed, and those placeholder values are cleared after the execution. You do that via the `AddParameter` method.
+The string passed in get assigned to the `Resource` public property. Notice that I can put placeholders into the `Resource` by containing them inside curly braces, so it can be used over and over again!  Values for the placeholder can be provided via the `AddParameter` method.
 
 	request.AddParameter("id", "1234");
 
-If you change the resource after adding parameters, you will need to re-add the parameters, as they get cleared in anticipation.
+Notice how the value inside the curly braces of my `Resource` string matches the first parameter passed to the `AddParameter` method.  That is important, as it won't give you an error if you try to add parameters for which no placeholder exists - so watch your spelling.  Those parameters will simply be ignored when building the `PathInfo`.
+
+Speaking of which, if you try to get the `PathInfo` property while there are still placeholders in your `Resource` for which parameters have not been provided, you will see a `ServerStateException` thrown.
+
+Also, be aware that there are two scenarios in which all parameter values get cleared, and you will need to redefine them as necessary.  Those scenarios are:
+
+1. After the request is executed by a client, regardless of what response was returned
+2. When the `Resource` property is modified
+
+So if we changed our `Resource` from above thusly:
 
 	request.Resource = "/person/{id}";
-	request.AddParameter("id", "1234"); // Still need to do this again
+	request.AddParameter("id", "1234");
+
+We will need call AddParameter again, even if the placeholder key and the desired value do not change.
 
 You can modify the HTTP Method via the `Method` property.
 
@@ -58,9 +69,10 @@ If you want it to wait more than 500 milliseconds for a response, up the timeout
 
 	request.Timeout = 5000;
 
-Finally, you can control the headers sent with the request.
+Finally, you can control the headers sent with the request.  Add standard or custom headers the same way.
 
 	request.Headers.Add(HttpRequestHeader.CacheControl, "no-store, must-revalidate");
+	request.Headers.Add("Hodor", "Hodor");
 
 And your request is ready to be executed! Release the [Kraken](http://en.wikipedia.org/wiki/Kraken)!
 
@@ -73,3 +85,7 @@ You can only get a [`RestResponse`](https://github.com/scottoffen/Grapevine/blob
 This gives you a lot of [useful information](https://github.com/scottoffen/Grapevine/wiki/RestResponse), including the response content.
 
 In addition to providing the response, when the Execute method is called, the client cookies are updated and the [`Reset`](https://github.com/scottoffen/Grapevine/wiki/RestRequest#reset-) method is called on the request.
+
+##Profit##
+
+And there you have it, folks!  Be your own rest client!
