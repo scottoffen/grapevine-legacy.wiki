@@ -32,7 +32,7 @@ I won't enumerate them in this guide, but here is a very basic one.  (You could 
 
 	var request = new RestRequest("/user/{id}");
 
-Notice that I can put placeholders into the resource, so it can be used over and over again!  **BUT**, you will need to provide values for the placeholder before it can be executed, and those placeholder values are cleared after the execution. You do that via the `AddParameter` method.
+Notice that I can put placeholders into the resource by containing them inside curly braces, so it can be used over and over again!  **BUT**, you will need to provide values for the placeholder before it can be executed, and those placeholder values are cleared after the execution. You do that via the `AddParameter` method.
 
 	request.AddParameter("id", "1234");
 
