@@ -1,4 +1,4 @@
-[`Grapevine.RestResponse`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestResponse.cs) is returned from the `Execute` method of a [`Grapevine.RestClient`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestClient.cs).
+[`RestResponse`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestResponse.cs) is returned from the `Execute` method of a [`RestClient`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestClient.cs).
 
 ##Constructor##
 
