@@ -2,7 +2,7 @@ The classes `RestClient`, `RestRequest` and `RestResponse` work together in such
 
 ##RestClient##
 
-`RestClient` is a class that represents the server that is hosting the resources you want to work with.  Usually, this would just be a protocol, host and optional port.
+[`RestClient`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestClient.cs) is a class that represents the server that is hosting the resources you want to work with.  Usually, this would just be a protocol, host and optional port.
 
 	var client = new RestClient("http://localhost:1234");
 
@@ -24,9 +24,9 @@ And now you have a working client!  From here, all you do is call the `Execute` 
 
 ##RestRequest##
 
-A `RestRequest` represents a resource you want to interact with and a method of interacting with it.  The resource itself is agnostic with respect to the client it is executed on, as you will pass the request to a client for execution.
+A [`RestRequest`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestRequest.cs) represents a resource you want to interact with and a method of interacting with it.  The resource itself is agnostic with respect to the client it is executed on, as you will pass the request to a client for execution.
 
-I really, really hate having to worry about the order in which I pass parameters, especially to a constructor, so I included many, many constructor overloads.  I won't enumerate them here, but here is a very basic one.  (You could also pass no parameters.)
+I really, really hate having to worry about the order in which I pass parameters, especially to a constructor, so I included many, many constructor overloads.  Seriously, a whole big bunch of them.  I won't enumerate them here, but here is a very basic one.  (You could also pass no parameters.)
 
 	var request = new RestRequest("/user/{id}");
 
@@ -64,7 +64,7 @@ And your request is ready to be executed! Release the [Kraken](http://en.wikiped
 
 ##RestResponse##
 
-You can only get a `RestResponse` as a return value from the `Execute` method of the `RestClient`.
+You can only get a [`RestResponse`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestResponse.cs) as a return value from the `Execute` method of the `RestClient`.
 
 	var response = client.Execute(request);
 
