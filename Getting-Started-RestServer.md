@@ -176,6 +176,12 @@ This will override the following `Response` values:
 - StatusCode : 404
 - StatusDescription : Not Found
 
+You can also provide custom 404 errors by providing your own payload and content type.
+
+    this.NotFound(context, "Custom 404 Error", ContentTypes.TXT);
+
+This will only override the StatusCode and StatusDescription values of the `Response`.
+
 ###Respond With Text###
 
 Use the `SendTextResponse` method to return any kind of response in plain text.  It will set the `ContentEncoding` value to whatever you pass in (UTF-8 by default) and encode your text into the response output stream for you.
