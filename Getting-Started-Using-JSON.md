@@ -97,7 +97,7 @@ Hold still and listen.  Here is the complete abstract class:
 	    }
 	}
 
-From that point all, create all your `RestServer` implementations by extending `JsonServer` instead!
+And now just create all your `RestServer` implementations by extending `JsonServer` instead!
 
 
 ***
