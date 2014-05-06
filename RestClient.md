@@ -1,4 +1,4 @@
-Once you've added `Grapevine` to your project, you can easily interact with RESTful APIs using an instance of the `RestClient` class.
+Once you've added `Grapevine` to your project, you can easily interact with RESTful APIs using an instance of the [`RestClient`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestClient.cs) class.
 
 ##Constructor##
 A `RestClient` takes only one parameter: the base url.  All requests sent will use this as the base of their resource path.
