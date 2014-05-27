@@ -40,7 +40,7 @@ For the purposes of this example, our server is going to be the only thing runni
 		}
 	}
 
-By default, this server is listening for traffic on `http://localhost:1234`, and will use a maximum of 5 threads to manage incoming traffic.  You can change these default at any time as long as the server isn't running at the time.
+By default, this server is listening for traffic on `http://localhost:1234`, and will use a maximum of 5 threads to manage incoming traffic.  You can change these default at any time as long as the server isn't running when you attempt the change.
 
 	static void Main(string[] args)
 	{
@@ -63,7 +63,7 @@ By default, this server is listening for traffic on `http://localhost:1234`, and
 	    Console.ReadLine();
 	}
 
-For ease of use, there are multiple different constructors you can use to override only some of the values at start up.  There is one other value you pass to the constructor - the location of the web root directory - but we will cover that later.
+For ease of use, there are multiple different constructors you can use to override only some of the values at start up.  There is one other value you can pass to the constructor - the location of the web root directory - but we will cover that later.
 
 ##Creating Routes##
 
