@@ -180,7 +180,7 @@ You can also provide custom 404 errors by providing your own payload and content
 
     this.NotFound(context, "Custom 404 Error", ContentTypes.TXT);
 
-This will only override the StatusCode and StatusDescription values of the `Response`.
+In this case, `NotFound` will only override the StatusCode and StatusDescription values of the `Response`.
 
 ###Respond With Text###
 
