@@ -44,7 +44,7 @@ By default, this server is listening for traffic on `http://localhost:1234`, and
 
 	static void Main(string[] args)
 	{
-	    var server  = new ExampleServer("*", "5555", 25); // changed at instatiation
+		var server  = new ExampleServer("*", "5555", 25); // changed at instatiation
 
 		server.Host       = "127.0.0.1"; // changed via public properties
 		server.Port       = "6565";      // changed via public properties
@@ -53,14 +53,15 @@ By default, this server is listening for traffic on `http://localhost:1234`, and
 		server.Start();
 
 		server.Host = "localhost"; // throws a ServerStateException!
-	
+
 		while (server.IsListening)
 		{
-	        server.Stop();
+			Thread.Sleep(300);
 		}
-	
-	    Console.WriteLine("Press Any Key to Continue...");
-	    Console.ReadLine();
+
+		server.Stop();
+		Console.WriteLine("Press Any Key to Continue...");
+		Console.ReadLine();
 	}
 
 For ease of use, there are multiple different constructors you can use to override only some of the values at start up.  There is one other value you can pass to the constructor - the location of the web root directory - but we will cover that later.
