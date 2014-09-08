@@ -40,7 +40,7 @@ For the purposes of this example, our server is going to be the only thing runni
 		}
 	}
 
-By default, this server is listening for traffic on `http://localhost:1234`, and will use a maximum of 5 threads to manage incoming traffic.  You can change these default at any time as long as the server isn't running when you attempt the change.
+By default, this server is listening for traffic on `http://localhost:1234`, and will use a maximum of 5 threads to manage incoming traffic.  You can change these defaults at any time as long as the server isn't running when you attempt the change.
 
 	static void Main(string[] args)
 	{
