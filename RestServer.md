@@ -29,26 +29,26 @@ Stops the [`HttpListener`](http://msdn.microsoft.com/en-us/library/vstudio/syste
 
 ## Properties ##
 
-### BaseUrl : String ###
+### BaseUrl : *String* ###
 
 Returns the URL that the server is listening on in the format of `http://[host]:[port]`.
 
-### IsListening : Boolean ###
+### IsListening : *Boolean* ###
 
 Gets or sets the value `IsListening`.
 
-### Host : String ###
+### Host : *String* ###
 
 Gets or sets the host prefix for the `HttpListener`. Cannot be changed while the server is running.  Attempts to do so will throw a `ServerStateException`.
 
-### MaxThreads : Int ###
+### MaxThreads : *Int* ###
 
 Gets or sets the number of threads to spin up to handle incoming requests. Cannot be changed while the server is running.  Attempts to do so will throw a `ServerStateException`.
 
-### Port : String ###
+### Port : *String* ###
 
 Gets or sets the port number for the `HttpListener` to listen on.  Cannot be changed while the server is running.  Attempts to do so will throw a `ServerStateException`.
 
-### WebRoot : String ###
+### WebRoot : *String* ###
 
 Gets or sets the location to look for files to be served up by the server.  While this can be changed at any time, the value will only change if the directory exists or if the assembly is able to create the directory.  No error is thrown on failure to change this value.
