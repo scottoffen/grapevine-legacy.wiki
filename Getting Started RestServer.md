@@ -40,8 +40,8 @@ namespace SampleServer
 
 	        server.Stop();
 
-			// This little tidbit will keep your console open until you explicitly
-			// close it or hit the enter key
+			// This little tidbit will keep your console open until you
+			// explicitly close it or hit the enter key
             Console.WriteLine("Press Any Key to Continue...");
 	        Console.ReadLine();
 	    }
