@@ -1,6 +1,6 @@
 Once you've added `Grapevine` to your project, you can easily interact with RESTful APIs using an instance of the [`RestClient`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestClient.cs) class.
 
->`RestRequest` inherits from `AbstractEventLogger`.
+>`RestClient` inherits from [`AbstractEventLogger`](https://github.com/scottoffen/Grapevine/wiki/AbstractEventLogger).
 
 ## Constructor ##
 A `RestClient` takes only one parameter: the base URL.  All requests sent will use this as the base of their resource path.
