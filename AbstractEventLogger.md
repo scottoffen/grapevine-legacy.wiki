@@ -1,7 +1,12 @@
-This abstract class provides a public `EventLog` property and two protected `Log()` methods to make it easy to log messages to an [`EventLog`](http://msdn.microsoft.com/en-us/library/system.diagnostics.eventlog(v=vs.100).aspx).
+This abstract class provides properties and methods to support logging messages to a configurable [`EventLog`](http://msdn.microsoft.com/en-us/library/system.diagnostics.eventlog(v=vs.100).aspx).
 
+>`RestServer`, `RestClient` and `RestRequest` all inherit `AbstractEventLogger`.
 
-For exceptions, you can pass the [`Exception`](http://msdn.microsoft.com/en-us/library/system.exception(v=vs.100).aspx) object:
+## Methods ##
+
+### Log (Exception) ###
+
+Writes exception information to the specified `EventLog` (if it has been provided).
 
 ```C#
 try
@@ -14,8 +19,16 @@ catch (Exception e)
 }
 ```
 
-And for everything else, a simple string should be sufficient:
+### Log (String) ###
+
+Writes message string to the specified `EventLog` (if it has been provided).
 
 ```C#
 this.Log("All your base are belong to us.");
 ```
+
+## Properties ##
+
+### EventLog : *EventLog* ###
+
+Get or set an `EventLog` object for writing messages.
