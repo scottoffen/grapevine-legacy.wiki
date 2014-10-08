@@ -1,5 +1,7 @@
 Once you've added `Grapevine` to your project, creating a REST server is as easy as creating a class that ***extends*** [`RestServer`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestServer.cs) and adding methods to it for your routes.
 
+>`RestRequest` inherits from `AbstractEventLogger`.
+
 ##Constructors##
 
 There are a number of constructors to choose from, including a no-parameter constructor.  The four parameters that can be sent to the constructor and their defaults are:
