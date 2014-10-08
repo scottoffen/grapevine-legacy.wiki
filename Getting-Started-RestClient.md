@@ -49,7 +49,7 @@ request.AddParameter("id", "1234");
 
 Notice how the value inside the curly braces of my `Resource` string matches the first parameter passed to the `AddParameter` method.  That is important, as it won't give you an error if you try to add parameters for which no placeholder exists - so watch your spelling.  Those parameters will simply be ignored when building the `PathInfo`.
 
-Speaking of which, if you try to get the `PathInfo` property while there are still placeholders in your `Resource` for which parameters have not been provided, you will see a `ServerStateException` thrown.
+Speaking of which, if you try to get the `PathInfo` property while there are still placeholders in your `Resource` for which parameters have not been provided, you will see a [`ServerStateException`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/ServerStateException.cs) thrown.
 
 ### Automatic Clearing of Parameters ###
 
@@ -105,7 +105,7 @@ And your request is ready to be executed! Release the [Kraken](http://en.wikiped
 
 ## RestResponse ##
 
-You can only get a [`RestResponse`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestResponse.cs) as a return value from the `Execute` method of the `RestClient`.
+You can only get a [`RestResponse`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestResponse.cs) as a return value from the `Execute()` method of the `RestClient`.
 
 ```C#
 var response = client.Execute(request);
