@@ -8,7 +8,7 @@ As early as Visual Studio 2008, C# has provided a special kind of static method 
 
 This provides the ability to "add" methods to existing types without creating a new derived type, recompiling, or otherwise modifying the original type.
 
-So, I added some sticky, sweet, [syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) to the `String` type, and **you get to take advantage of that** whenever you use `Grapevine`.
+So, I added some sticky-sweet [syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) to the `String` type, and **you get to take advantage of that** whenever you use `Grapevine`.
 
 ### String.Capitalize : String ###
 
