@@ -17,7 +17,7 @@ namespace SampleServer
 
 You now have a server that will always return a 404 error!  But before we remedy that by adding routes, let's talk about how to start and stop your server.
 
-### SampleServer Class ###
+### SampleServer Program Class ###
 
 For the purposes of this example, our server is going to be the only thing running in our console application.  In reality, that won't likely ever be the case - although it could! - but it makes for easy examples.
 
