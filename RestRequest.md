@@ -1,6 +1,6 @@
 [`RestRequest`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestRequest.cs) is used to interact with a [`RestClient`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestClient.cs).  It defines the pattern for the resource, the request method and the request payload content type.
 
->`RestRequest` inherits from `AbstractEventLogger`.
+>`RestRequest` inherits from [`AbstractEventLogger`](https://github.com/scottoffen/Grapevine/wiki/AbstractEventLogger).
 
 ## Constructor ##
 
