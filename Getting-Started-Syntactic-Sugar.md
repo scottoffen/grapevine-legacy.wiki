@@ -10,7 +10,7 @@ This provides the ability to "add" methods to existing types without creating a 
 
 So, I added some sticky-sweet [syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) to the `String` type, and **you get to take advantage of that** whenever you use `Grapevine`.
 
-### String.Capitalize : String ###
+### String.Capitalize : _String_ ###
 
 Returns the string with the first letter capitalized, and the rest of the letters lower-cased.  Pretty self explanatory, right?
 
@@ -19,7 +19,7 @@ Console.WriteLine("ignore The MAN BeHinD tHe Curtain.".Capitalize());
 > Ignore the man behind the curtain.
 ```
 
-### String.Matches : Boolean ###
+### String.Matches : _Boolean_ ###
 
 Takes as it's first parameter a [regular expression string pattern](http://msdn.microsoft.com/en-us/library/az24scfc(v=vs.110).aspx), and returns a Boolean value indicating whether the string matches it.  An optional second parameter indicates whether or not you want the match to ignore case, with true being the default value.
 
@@ -28,7 +28,7 @@ Console.WriteLine("/foo/8675309".Matches(@"^/foo/\d+$"));
 > true
 ```
 
-### String.GrabFirst : String ###
+### String.GrabFirst : _String_ ###
 
 Takes as it's first parameter a [regular expression string pattern](http://msdn.microsoft.com/en-us/library/az24scfc(v=vs.110).aspx), and returns the [first matched group](http://msdn.microsoft.com/en-us/library/az24scfc(v=vs.110).aspx#grouping_constructs) (or null if there aren't any).  An optional second parameter indicates whether or not you want the match to ignore case, with true being the default value.
 
@@ -37,7 +37,7 @@ Console.WriteLine("/foo/8675309".GrabFirst(@"^/foo/(\d+)$"));
 > 8675309
 ```
 
-### String.GrabAll : [GroupCollection](http://msdn.microsoft.com/en-us/library/vstudio/system.text.regularexpressions.groupcollection(v=vs.100)) ###
+### String.GrabAll : [_GroupCollection_](http://msdn.microsoft.com/en-us/library/vstudio/system.text.regularexpressions.groupcollection(v=vs.100)) ###
 
 Takes as it's first parameter a [regular expression string pattern](http://msdn.microsoft.com/en-us/library/az24scfc(v=vs.110).aspx), and returns the entire `GroupCollection` for the match.  An optional second parameter indicates whether or not you want the match to ignore case, with true being the default value.
 
