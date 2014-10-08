@@ -54,14 +54,15 @@ By default, this server is listening for traffic on `http://localhost:1234`, and
 ```C#
 static void Main(string[] args)
 {
-	var server  = new ExampleServer("*", "5555", 25); // changed at instatiation
+	// provide at instantiation
+	var server  = new ExampleServer("*", "5555", 25);
 
 	server.Host       = "127.0.0.1"; // changed via public properties
 	server.Port       = "6565";      // changed via public properties
 	server.MaxThreads = 24;          // changed via public properties
 
-	// Once the server starts, trying to change those properties will throw
-	// a ServerStateException
+	// Once the server starts, trying to change those properties will
+	// throw a ServerStateException
 	server.Start();
 
 	server.Host = "localhost"; // throws a ServerStateException!
