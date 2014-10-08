@@ -264,30 +264,3 @@ server.Start();
 // No exception!  You can totally do this anytime!
 server.WebRoot = @"c:\path\to\web\root";
 ```
-
-## Using the EventLog ##
-
-The easiest way to get information about exceptions is to use an [`EventLog`](http://msdn.microsoft.com/en-us/library/system.diagnostics.eventlog(v=vs.100).aspx).  `RestServer` exposes a public property (`RestServer.EventLog`) that can have an `EventLog` object attached to it.
-
-If an `EventLog` has been provided, any exceptions encountered in the base `RestServer` class will be logged out to the event log.
-
-A protected method (`RestServer.Log`) is also provided to classes that extend `RestServer` to make it easy to log out any kind of message, not just exceptions.
-
-For exceptions, you can pass the [`Exception`](http://msdn.microsoft.com/en-us/library/system.exception(v=vs.100).aspx) object:
-
-```C#
-try
-{
-	// do something dangerous here!
-}
-catch (Exception e)
-{
-	this.Log(e)
-}
-```
-
-And for everything else, a simple string should be sufficient:
-
-```C#
-this.Log("All your base are belong to us.");
-```
