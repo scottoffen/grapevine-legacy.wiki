@@ -1,12 +1,14 @@
-[`RestResponse`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestResponse.cs) is returned from the `Execute()` method of a [`RestClient`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestClient.cs).
+*Grapevine.Client.RESTResponse*
+
+A `RESTResponse` is returned from the `Execute()` method of a `RESTClient`.
 
 ## Constructor ##
 
-`RestResponse` does not expose any public constructors.
+`RESTResponse` does not expose any public constructors.
 
 ## Methods ##
 
-`RestResponse` does not expose any public methods.
+`RESTResponse` does not expose any public methods.
 
 ## Properties ##
 
@@ -14,7 +16,7 @@ All public properties are read only.
 
 ### Content : *String* ###
 
-Returns the content of the response.
+Returns the body of the response as a string.
 
 ### ContentEncoding : *String* ###
 
@@ -58,7 +60,7 @@ Returns the `URI` of the Internet resource that responded to the request.
 
 ### ReturnedError : *Boolean* ###
 
-Returns true if the response is an error response.
+Returns true if an error occurred in the execution of the request.
 
 ### Server : *String* ###
 

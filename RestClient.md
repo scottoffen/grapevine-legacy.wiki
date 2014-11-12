@@ -1,23 +1,23 @@
-Once you've added `Grapevine` to your project, you can easily interact with RESTful APIs using an instance of the [`RestClient`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestClient.cs) class.
+*Grapevine.Client.RESTClient*
 
->`RestClient` inherits from [`AbstractEventLogger`](https://github.com/scottoffen/Grapevine/wiki/AbstractEventLogger).
+Represents a server exposing resources to interact with.
 
 ## Constructor ##
-A `RestClient` takes only one parameter: the base URL.  All requests sent will use this as the base of their resource path.
+A `RESTClient` takes only one parameter: the base URL.  All requests sent will use this as the base of their resource path.
 
 ```C#
-var client = new RestClient("localhost:1234");
+var client = new RESTClient("localhost:1234");
 ```
 
 ## Methods ##
 
-### Execute (RestRequest request) : *RestResponse* ###
+### Execute (RESTRequest request) : *RESTResponse* ###
 
-Use the `Execute` method to send a [`Grapevine.RestRequest`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestRequest.cs) to remote server the client is referencing and get a [`Grapevine.RestResponse`](https://github.com/scottoffen/Grapevine/blob/master/Grapevine/RestResponse.cs).
+Use the `Execute` method to send a `Grapevine.Client.RESTRequest` to remote server the client is referencing and get a `Grapevine.Client.RESTResponse`.
 
-```C#
+```c#
 // sends a GET request to http://localhost:1234/resource/path
-RestResponse response = client.Execute(new RestRequest("/resource/path"));
+RESTResponse response = client.Execute(new RESTRequest("/resource/path"));
 ```
 
 ## Properties ##
