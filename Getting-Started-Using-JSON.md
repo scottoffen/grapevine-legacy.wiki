@@ -1,5 +1,7 @@
 [JSON](http://www.json.org/) is a [fantastic](http://marvel.com/comics/characters/1009299/fantastic_four) data exchange format, and working with it can be super easy with [Json.NET](http://james.newtonking.com/json).
 
+>For a version of Grapevine with JSON support baked in, try new [Grapevine Plus](https://github.com/scottoffen/GrapevinePlus)!
+
 While it is outside the scope of this document to give you the complete run down on either of those two technologies, here is a great way to extend all your `RESTResource` implementation to handle those lovely [`JObjects`](http://james.newtonking.com/json/help/index.html?topic=html/T_Newtonsoft_Json_Linq_JObject.htm) seamlessly.
 
 ## Extend RESTResource ##
