@@ -1,6 +1,6 @@
 ## Elegating the Shiz ##
 
-Experience in creating [REST frameworks in other languages](https://github.com/scottoffen/common-perl) led me to desire some levels of syntactical elegance that aren't afforded by default in the C# language.  No problem, I'll elegate the shiz out of C# on my own!
+Experience in creating [REST frameworks in other languages](https://github.com/scottoffen/Metaphor) led me to desire some levels of syntactical elegance that aren't afforded by default in the C# language.  No problem, I'll elegate the shiz out of C# on my own!
 
 ## Extension Methods ###
 
