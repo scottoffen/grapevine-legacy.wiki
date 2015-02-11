@@ -49,8 +49,10 @@ Console.WriteLine(all[1]);
 > foo
 ```
 
-## [These Go To Eleven](http://xkcd.com/670/) ##
+## These Go To Eleven ##
 
 If I ever start my own rock band someday, I call dibs on using the name "Syntactic Sugar".
+
+<a href="http://xkcd.com/670/"><img src="http://imgs.xkcd.com/comics/spinal_tap_amps.png"></a>
 
 Also, if you'd like to use these extension methods without using `Grapevine`, feel free to consult [this handy gist](https://gist.github.com/scottoffen/9c62a39a2b1787af17e6).
