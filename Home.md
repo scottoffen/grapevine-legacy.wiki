@@ -1,7 +1,9 @@
-Grapevine 3.0
-=============
+Grapevine 3.0.4
+===============
 
 *The best solutions are the simplest to implement*. Embedding a REST/HTTP server in your application should be **simple**. Consuming REST resources from inside your application should be **simple**. If what you've been using *doesn't feel simple*, try **Grapevine**. It doesn't get any simpler than this.
+
+>For a version of Grapevine with JSON support baked in, try new [Grapevine Plus](https://github.com/scottoffen/GrapevinePlus)!
 
 ![](https://raw.github.com/scottoffen/Grapevine/master/grapevine.png)
 
@@ -25,8 +27,6 @@ Having a REST client in the same package means you can both produce and consume 
 
 ## Features ##
 
-- Grapevine uses a non-blocking I/O model, so the server is always ready to respond to incoming requests.
-
 - Embed a REST server in your application. Add attributes to your classes and methods to define resources and routes for managing traffic based on HTTP method and path info (using regular expressions). The [message context](http://msdn.microsoft.com/en-us/library/vstudio/system.net.httplistenercontext(v=vs.110).aspx) is passed to your route every time, and each resource has a reference to the server that spawned it.
 
 - Manage multiple REST servers simultaneously and easily with a `RESTCluster`. Scope your resources to one, many or all REST servers.
@@ -46,9 +46,7 @@ Having a REST client in the same package means you can both produce and consume 
 - You will likely be required to [open a port in your firewall](http://www.lmgtfy.com/?q=how+to+open+a+port+on+windows) for remote computers to be able to send requests to your application. Grapevine will not [automatically](http://msdn.microsoft.com/en-us/library/aa366418%28VS.85%29.aspx) do that for you.  You might want to do that during the [installation of your application](http://www.codeproject.com/Articles/14906/Open-Windows-Firewall-During-Installation).
 
 ## Contact Me ##
-I love to hear from people and companies using Grapevine, if for no other reason than to know someone else is finding this package useful. Please, [email me](mailto:github@scottoffen.com) with your feedback; or, if you are having problems, [open an issue](https://github.com/scottoffen/Grapevine/issues).
-
-Thanks for checking out Grapevine! 
+Feel free to [contact me with feedback](mailto:github@scottoffen.com) if Grapevine has been useful for you or your company. If you find you are having problems and need help check out my [support options](https://github.com/scottoffen/Grapevine/blob/master/SUPPORT.md).
 
 ## License ##
 Copyright 2014 Scott Offen
