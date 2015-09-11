@@ -1,19 +1,13 @@
 Grapevine 3.0.4
 ===============
 
-*The best solutions are the simplest to implement*. Embedding a REST/HTTP server in your application should be **simple**. Consuming REST resources from inside your application should be **simple**. If what you've been using *doesn't feel simple*, try **Grapevine**. It doesn't get any simpler than this.
-
->For a version of Grapevine with JSON support baked in, try new [Grapevine Plus](https://github.com/scottoffen/GrapevinePlus)!
-
 ![](https://raw.github.com/scottoffen/Grapevine/master/grapevine.png)
 
->Grapevine is a .NET 4.0 class library for embedding REST/HTTP servers **and/or** clients inside any application.
->
->**Server** - Utilizing the ubiquitous [`HttpListener`](http://msdn.microsoft.com/en-us/library/vstudio/system.net.httplistener(v=vs.100)) class, Grapevine allows you to map HTTP Methods and URL patterns (using regular expressions) to specific methods.
->
->**Client** - Streamline connecting and communicating with REST servers using simple patterns and placeholders.
->
->*Version 3.0 is not backwards compatible with earlier versions.*
+*The best solutions are the simplest to implement*. Embedding a REST/HTTP server in your application should be **simple**. Consuming REST resources from inside your application should be **simple**. If what you've been using *doesn't feel simple*, try **Grapevine**. It doesn't get any simpler than this.
+
+Grapevine is a .NET 4.0 class library for embedding REST/HTTP servers **and/or** clients inside any application. Utilizing the ubiquitous [`HttpListener`](http://msdn.microsoft.com/en-us/library/vstudio/system.net.httplistener(v=vs.100)) class, Grapevine allows you to map HTTP Methods and URL patterns (using regular expressions) to specific methods. It also streamlines connecting and communicating with REST servers using simple patterns and placeholders.
+
+>*Version 3.0 is not backwards compatible with earlier versions.* For a version of Grapevine with JSON support baked in, try new [Grapevine Plus](https://github.com/scottoffen/GrapevinePlus)!
 
 ## Use Case for Grapevine ##
 
@@ -47,12 +41,5 @@ Having a REST client in the same package means you can both produce and consume 
 
 ## Contact Me ##
 Feel free to [contact me with feedback](mailto:github@scottoffen.com) if Grapevine has been useful for you or your company. If you find you are having problems and need help check out my [support options](https://github.com/scottoffen/Grapevine/blob/master/SUPPORT.md).
-
-## License ##
-Copyright 2014 Scott Offen
-
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at [apache.org/licenses/LICENSE-2.0](http://www.apache.org/licenses/LICENSE-2.0)
-
-Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, **WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND**, either express or implied. See the License for the specific language governing permissions and limitations under the License.
 
 "Grapes In Dark Blue Cloud" Icon courtesy of [aha-soft](http://www.aha-soft.com/free-icons/free-dark-blue-cloud-icons/).
