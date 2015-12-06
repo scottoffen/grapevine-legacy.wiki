@@ -1,8 +1,12 @@
 ## The Simplest Example ##
 
-The `RESTServer` has a [named and optional argument](http://msdn.microsoft.com/en-us/library/dd264739.aspx) constructor. Every argument is named (duh), and every argument is optional. Pass it something, or pass it nothing. For now, let's pass it nothing. By default, it will listen for incoming traffic at [http://localhost:1234](http://localhost:1234). All you have to do is create an instance of it, call its `Start()` method when you want it to start, and call its `Stop()` method when you are done.
+The `RESTServer` has a [named and optional argument](http://msdn.microsoft.com/en-us/library/dd264739.aspx) constructor. Every argument is named (duh), and every argument is optional. Pass it something, or pass it nothing. For now, let's pass it nothing. By default, it will listen for incoming traffic at [http://localhost:1234](http://localhost:1234). All you have to do is create an instance of it, call its `Start()` method when you want it to start, and call its `Stop()` method when you are done. 
 
-So, fire up a fresh [Console Application](http://msdn.microsoft.com/en-us/library/k1sx6ed2.aspx), add a reference to Grapevine, and make this your `Main()` method:
+To get started:
+
+1. Fire up a fresh [Console Application](http://msdn.microsoft.com/en-us/library/k1sx6ed2.aspx) - [but don't include the word 'grapevine' in your project name](https://github.com/scottoffen/Grapevine/issues/25)
+2. Add a reference to Grapevine
+3. Make this your `Main()` method:
 
 ```c#
 static void Main(string[] args)
